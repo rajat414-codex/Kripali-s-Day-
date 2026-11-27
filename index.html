@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Kripali ✨</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans (+ Caveat for handwritten polaroid notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#09090e',
+            velvetLight: '#12121b',
+            roseGold: '#eab0c0',
+            roseDeep: '#c77d94',
+            amberWarm: '#f4c07a',
+            pearl: '#f8f4f6',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            hand: ['"Caveat"', 'cursive'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP + ScrollTrigger & Canvas Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-velvet: #09090e;
+      --rose-gold: #eab0c0;
+      --warm-amber: #f4c07a;
+      --glass-bg: rgba(20, 19, 28, 0.56);
+      --glass-border: rgba(234, 176, 192, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-velvet);
+      color: #f6eff2;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-velvet);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Subtle film grain overlay for midnight velvet texture */
+    .velvet-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Rose-Gold & Amber Glows */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    /* Typography accents */
+    .text-gradient-rosegold {
+      background: linear-gradient(135deg, #fff5f8 0%, #eab0c0 45%, #f4c07a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-glow-text {
+      text-shadow: 0 0 36px rgba(234, 176, 192, 0.32), 0 0 80px rgba(244, 192, 122, 0.16);
+    }
+
+    /* Frosted Glassmorphic Cards */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(28, 25, 38, 0.68), rgba(14, 13, 20, 0.72));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(234, 176, 192, 0.15);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Bento Spotlight Effect */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(25, 23, 35, 0.75), rgba(12, 12, 18, 0.85));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .bento-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.25px;
+      background: radial-gradient(
+        420px circle at var(--mx) var(--my),
+        rgba(234, 176, 192, 0.7),
+        rgba(244, 192, 122, 0.35) 35%,
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        380px circle at var(--mx) var(--my),
+        rgba(234, 176, 192, 0.11),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover::before,
+    .bento-card:hover::after,
+    .bento-card.is-expanded::before,
+    .bento-card.is-expanded::after {
+      opacity: 1;
+    }
+
+    .bento-card.is-expanded {
+      border-color: rgba(234, 176, 192, 0.4);
+      box-shadow: 0 28px 70px -15px rgba(234, 176, 192, 0.2), 0 0 0 1px rgba(234, 176, 192, 0.18);
+    }
+
+    /* Candle Flame Animation */
+    @keyframes flicker {
+      0%, 100% {
+        transform: translateX(-50%) scaleY(1) scaleX(1) rotate(-1deg);
+        opacity: 0.96;
+      }
+      25% {
+        transform: translateX(-50%) scaleY(1.08) scaleX(0.94) rotate(2deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(-50%) scaleY(0.95) scaleX(1.05) rotate(-2deg);
+        opacity: 0.92;
+      }
+      75% {
+        transform: translateX(-50%) scaleY(1.05) scaleX(0.97) rotate(1deg);
+        opacity: 1;
+      }
+    }
+
+    .candle-flame {
+      animation: flicker 1.8s infinite ease-in-out;
+      transform-origin: bottom center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .candle-flame.blown-out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2) translateY(-10px);
+      animation: none;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scale(0.6);
+      }
+      25% {
+        opacity: 0.65;
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-35%) translateY(-34px) scale(1.8);
+      }
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle-smoke.active {
+      animation: smokeRise 1.8s ease-out forwards;
+    }
+
+    /* Kinetic Marquee */
+    @keyframes marqueeLeft {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+    }
+
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    .stroke-text {
+      -webkit-text-stroke: 1px rgba(234, 176, 192, 0.38);
+      color: transparent;
+    }
+
+    /* 3D Flip-Card Polaroid */
+    .polaroid-scene {
+      perspective: 1200px;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .polaroid-scene.is-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 3D Interactive Envelope */
+    .envelope-stage {
+      perspective: 1400px;
+    }
+
+    .envelope-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-box {
+      position: relative;
+      height: 270px;
+      border-radius: 1.25rem;
+      background: linear-gradient(145deg, #1d1826, #110f19);
+      border: 1px solid rgba(234, 176, 192, 0.25);
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85), 0 0 40px rgba(234, 176, 192, 0.1);
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    /* Envelope inside shadow */
+    .envelope-interior {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at 50% 25%, #271e30, #0e0c14 75%);
+      z-index: 1;
+    }
+
+    /* Envelope front pocket triangles using clip-path */
+    .envelope-pocket-left {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      background: linear-gradient(135deg, rgba(35, 29, 46, 0.96), rgba(20, 17, 29, 0.98));
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-right {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      background: linear-gradient(225deg, rgba(35, 29, 46, 0.96), rgba(20, 17, 29, 0.98));
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-pocket-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.25rem;
+      background: linear-gradient(0deg, #1a1524 0%, #241d31 100%);
+      border-top: 1px solid rgba(234, 176, 192, 0.16);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Envelope Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #2a2137 0%, #1d1728 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 1.25rem;
+      border-top-right-radius: 1.25rem;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1), z-index 0.1s linear 0.35s;
+      z-index: 6;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-shell.is-open .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+      transition: transform 0.75s cubic-bezier(0.34, 1.35, 0.64, 1), z-index 0.1s linear 0.25s;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 7;
+      transition: opacity 0.4s ease, transform 0.45s ease;
+    }
+
+    .envelope-shell.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -65%) scale(0.75);
+      pointer-events: none;
+    }
+
+    /* Sliding Letter Card */
+    .letter-card-drawer {
+      position: relative;
+      z-index: 3;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(40px) scale(0.95);
+      transition:
+        max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease 0.2s,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+        margin 0.65s ease;
+    }
+
+    .envelope-shell.is-open .letter-card-drawer {
+      max-height: 1200px;
+      opacity: 1;
+      transform: translateY(-28px) scale(1);
+      margin-bottom: 1rem;
+      z-index: 8;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(234, 176, 192, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(234, 176, 192, 0.5);
+    }
+
+    /* Pulse ring for buttons */
+    @keyframes softPulse {
+      0%, 100% {
+        box-shadow: 0 0 24px rgba(234, 176, 192, 0.32), 0 0 60px rgba(244, 192, 122, 0.14);
+      }
+      50% {
+        box-shadow: 0 0 36px rgba(234, 176, 192, 0.55), 0 0 85px rgba(244, 192, 122, 0.28);
+      }
+    }
+    .btn-rosegold-glow {
+      animation: softPulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-velvet text-pearl antialiased selection:bg-roseGold/30 selection:text-white">
+
+  <!-- Film Grain & Ambient Radial Glows -->
+  <div class="velvet-grain" aria-hidden="true"></div>
+  <div
+    class="ambient-orb -top-36 -left-32 w-[420px] h-[420px] md:w-[620px] md:h-[620px] bg-roseGold/15"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="ambient-orb top-[40%] -right-40 w-[380px] h-[380px] md:w-[560px] md:h-[560px] bg-amberWarm/10"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="ambient-orb -bottom-40 left-1/4 w-[420px] h-[420px] bg-roseDeep/15"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/5">
+    <div
+      id="scroll-progress"
+      class="h-full w-0 bg-gradient-to-r from-roseGold via-amberWarm to-roseGold transition-[width] duration-75"
+    ></div>
+  </div>
+
+  <!-- Floating Ambient Music & Navigation Pill -->
+  <div class="fixed top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2">
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="Toggle ambient music"
+      class="glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs md:text-sm font-medium text-pearl/90 hover:text-white hover:border-roseGold/40 transition-all duration-300 shadow-lg"
+    >
+      <span id="music-bars" class="flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+        <span class="w-[2.5px] h-1.5 bg-roseGold rounded-full transition-all duration-300"></span>
+        <span class="w-[2.5px] h-3 bg-amberWarm rounded-full transition-all duration-300"></span>
+        <span class="w-[2.5px] h-2 bg-roseGold rounded-full transition-all duration-300"></span>
+      </span>
+      <span id="music-label">Sound Off</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1: HERO (THE ARRIVAL & CANDLE BLOW)
+       ========================================================= -->
+  <header
+    id="hero"
+    class="relative min-h-screen flex flex-col items-center justify-center px-5 py-20 overflow-hidden"
+  >
+    <!-- Floating Sparkles Canvas -->
+    <canvas
+      id="hero-particles"
+      class="absolute inset-0 w-full h-full pointer-events-none z-0"
+      aria-hidden="true"
+    ></canvas>
+
+    <!-- Radial Hero Halo -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full bg-gradient-to-tr from-roseGold/15 via-amberWarm/10 to-transparent blur-3xl pointer-events-none z-0"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
+      <!-- Subtle Date / Edition Badge -->
+      <div
+        class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs uppercase tracking-[0.22em] text-roseGold/90 mb-7"
+      >
+        <span class="w-1.5 h-1.5 rounded-full bg-amberWarm animate-pulse"></span>
+        <span>A Special Edition • Just For You</span>
+      </div>
+
+      <!-- Main Glowing Headline -->
+      <h1
+        id="hero-headline"
+        class="hero-stagger font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.1] text-gradient-rosegold hero-glow-text mb-6"
+      >
+        Happy Birthday, Kripali ✨
+      </h1>
+
+      <!-- Subtitle -->
+      <p
+        class="hero-stagger font-sans text-base sm:text-lg md:text-xl text-pearl/75 font-light max-w-xl leading-relaxed mb-10"
+      >
+        The world got a little brighter on this day — here’s a small corner of the internet dedicated just to you.
+      </p>
+
+      <!-- Interactive Minimal Digital Cake -->
+      <div class="hero-stagger mb-8 flex flex-col items-center">
+        <button
+          id="cake-btn"
+          type="button"
+          aria-label="Blow out the birthday candle"
+          class="group relative p-4 rounded-3xl focus:outline-none transition-transform duration-500 hover:scale-105 active:scale-95"
+        >
+          <!-- Warm glow behind candle -->
+          <div
+            id="candle-aura"
+            class="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-amberWarm/30 blur-xl transition-opacity duration-700"
+          ></div>
+
+          <!-- Minimal Velvet & Rose-Gold Cake -->
+          <div class="relative flex flex-col items-center">
+            <!-- Flame + Smoke -->
+            <div class="relative h-9 w-8 flex items-end justify-center">
+              <div
+                id="candle-smoke"
+                class="candle-smoke absolute bottom-2 left-1/2 w-3 h-3 rounded-full bg-pearl/40 blur-[2px]"
+              ></div>
+              <div
+                id="candle-flame"
+                class="candle-flame absolute bottom-0.5 left-1/2 w-4 h-7 rounded-full bg-gradient-to-t from-amberWarm via-yellow-200 to-white shadow-[0_0_20px_rgba(244,192,122,0.95)]"
+                style="clip-path: polygon(50% 0%, 88% 58%, 70% 100%, 30% 100%, 12% 58%);"
+              ></div>
+            </div>
+
+            <!-- Candle Body -->
+            <div
+              class="w-2.5 h-10 rounded-t-md bg-gradient-to-b from-roseGold to-amberWarm/80 border border-white/20 shadow-inner"
+            ></div>
+
+            <!-- Top Tier -->
+            <div
+              class="w-24 h-8 rounded-t-xl bg-gradient-to-r from-[#2c2135] via-[#3a2a42] to-[#2c2135] border border-roseGold/30 relative overflow-hidden shadow-lg"
+            >
+              <div
+                class="absolute top-0 inset-x-0 h-2.5 bg-gradient-to-r from-roseGold/80 via-amberWarm/75 to-roseGold/80 rounded-b-lg opacity-90"
+              ></div>
+            </div>
+
+            <!-- Bottom Tier -->
+            <div
+              class="w-36 h-11 rounded-t-lg rounded-b-xl bg-gradient-to-r from-[#201928] via-[#2d2136] to-[#201928] border border-roseGold/25 relative overflow-hidden shadow-2xl"
+            >
+              <div
+                class="absolute top-0 inset-x-0 h-2 bg-gradient-to-r from-amberWarm/60 via-roseGold/70 to-amberWarm/60 opacity-85"
+              ></div>
+              <div class="absolute inset-0 flex items-center justify-center pt-1.5">
+                <span class="font-serif italic text-[11px] tracking-widest text-roseGold/80">
+                  Make a wish
+                </span>
+              </div>
+            </div>
+
+            <!-- Cake Plate -->
+            <div class="w-44 h-2 rounded-full bg-gradient-to-r from-transparent via-roseGold/50 to-transparent mt-0.5"></div>
+          </div>
+        </button>
+
+        <p id="wish-status" class="text-xs text-roseGold/70 tracking-wide mt-1 h-4 transition-all duration-300">
+          Tap the cake or button below to blow out the candle
+        </p>
+      </div>
+
+      <!-- Glowing Primary CTA -->
+      <div class="hero-stagger">
+        <button
+          id="celebrate-btn"
+          type="button"
+          class="btn-rosegold-glow relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-roseGold via-[#f1bfd0] to-amberWarm text-velvet font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        >
+          <span>Make a Wish &amp; Celebrate</span>
+          <span aria-hidden="true" class="text-lg">🕯️</span>
+        </button>
+      </div>
+
+      <!-- Scroll Cue -->
+      <a
+        href="#story"
+        aria-label="Scroll down to story"
+        class="mt-10 flex flex-col items-center gap-2 text-pearl/40 hover:text-roseGold/80 transition-colors"
+      >
+        <span class="text-[10px] uppercase tracking-[0.28em]">Scroll</span>
+        <span class="w-[1px] h-7 bg-gradient-to-b from-roseGold/70 to-transparent animate-pulse"></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- =========================================================
+         SECTION 2: SCROLL-TRIGGERED PHOTO & MEMORY JOURNEY
+         ========================================================= -->
+    <section id="story" class="relative py-24 md:py-32 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 md:mb-24">
+        <span class="inline-block text-xs uppercase tracking-[0.25em] text-roseGold/85 mb-3">
+          Chapter by Chapter
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl mb-4">
+          A Few Moments Worth <span class="italic text-gradient-rosegold">Freezing in Time</span>
+        </h2>
+        <p class="text-sm sm:text-base text-pearl/65 font-light leading-relaxed">
+          Scroll gently — every frame carries a little spark, a memory, and a reason why today feels worth celebrating.
+        </p>
+      </div>
+
+      <!-- Vertical Storytelling Timeline -->
+      <div class="relative">
+        <!-- Vertical Line (Desktop Center, Mobile Left) -->
+        <div
+          class="absolute left-4 md:left-1/2 top-0 bottom-0 w-[1.5px] md:-translate-x-1/2 bg-white/10"
+          aria-hidden="true"
+        >
+          <div
+            id="timeline-progress-line"
+            class="w-full h-0 bg-gradient-to-b from-roseGold via-amberWarm to-roseDeep shadow-[0_0_12px_rgba(234,176,192,0.6)]"
+          ></div>
+        </div>
+
+        <!-- Dynamically Rendered from CONFIG.scrollMemories -->
+        <div id="scroll-memories-container" class="space-y-20 md:space-y-28"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: "WHY KRIPALI IS ENOUGH (AND SO MUCH MORE)" BENTO GRID
+         ========================================================= -->
+    <section id="bento" class="relative py-24 md:py-32 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 md:mb-20">
+        <span class="inline-block text-xs uppercase tracking-[0.25em] text-amberWarm/85 mb-3">
+          Unfiltered Appreciation
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl leading-tight mb-4">
+          Why <span id="bento-name" class="italic text-gradient-rosegold">Kripali</span> Is Enough
+          <span class="block text-2xl sm:text-3xl font-normal text-pearl/80 mt-1">(And So Much More)</span>
+        </h2>
+        <p class="text-sm sm:text-base text-pearl/65 font-light">
+          Hover or tap any tile — just a few quiet truths that are easy to notice around you.
+        </p>
+      </div>
+
+      <!-- Apple-style Bento Grid: 4 Thought Cards + 2 Candid Photo Tiles -->
+      <div
+        id="bento-grid"
+        class="grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5 auto-rows-[minmax(190px,auto)]"
+      >
+        <!-- Card 1: The Effortless Vibe (col-span-3) -->
+        <article
+          tabindex="0"
+          class="bento-card md:col-span-3 rounded-3xl p-7 sm:p-8 flex flex-col justify-between cursor-pointer group"
+        >
+          <div class="flex items-center justify-between mb-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-roseGold/10 border border-roseGold/25 text-roseGold text-lg">
+              ✦
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-pearl/40 group-hover:text-roseGold/80 transition-colors">
+              01 / Aura
+            </span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-pearl mb-3 group-hover:text-roseGold transition-colors">
+              The Effortless Vibe
+            </h3>
+            <p class="text-sm sm:text-base text-pearl/70 font-light leading-relaxed">
+              You don’t even have to try hard to make a room feel lighter. Just your presence shifts the energy.
+            </p>
+          </div>
+          <div class="bento-expand-note overflow-hidden max-h-0 opacity-0 transition-all duration-500 text-xs text-amberWarm/85">
+            <div class="pt-4 mt-4 border-t border-white/10">
+              Always the calmest warmth in any conversation.
+            </div>
+          </div>
+        </article>
+
+        <!-- Candid Photo Tile 1 (col-span-3) -->
+        <div
+          id="bento-photo-1"
+          class="bento-card bento-photo-tile md:col-span-3 rounded-3xl overflow-hidden relative h-[280px] md:h-auto md:min-h-[300px] group"
+        >
+          <img
+            src="./images/kripali1.jpg"
+            alt="Candid moment of Kripali"
+            class="bento-img w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-velvet via-velvet/20 to-transparent opacity-80"></div>
+          <div class="absolute bottom-5 left-6 right-6 flex items-end justify-between">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-roseGold/90 block mb-1">Candid Frame I</span>
+              <p class="font-serif italic text-lg text-pearl">Effortless grace, zero filters needed.</p>
+            </div>
+            <span class="w-8 h-8 rounded-full glass-card flex items-center justify-center text-xs text-amberWarm">✨</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Unmatched Realness (col-span-2) -->
+        <article
+          tabindex="0"
+          class="bento-card md:col-span-2 rounded-3xl p-7 flex flex-col justify-between cursor-pointer group"
+        >
+          <div class="flex items-center justify-between mb-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-amberWarm/10 border border-amberWarm/25 text-amberWarm text-lg">
+              ◈
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-pearl/40 group-hover:text-amberWarm/80 transition-colors">
+              02 / Rare
+            </span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-pearl mb-3 group-hover:text-amberWarm transition-colors">
+              Unmatched Realness
+            </h3>
+            <p class="text-sm text-pearl/70 font-light leading-relaxed">
+              In a world full of filters, you’re unapologetically yourself. Honest, grounded, and genuinely rare.
+            </p>
+          </div>
+          <div class="bento-expand-note overflow-hidden max-h-0 opacity-0 transition-all duration-500 text-xs text-roseGold/85">
+            <div class="pt-4 mt-4 border-t border-white/10">
+              Never pretending — and that’s your superpower.
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: The Comfort Zone (col-span-2) -->
+        <article
+          tabindex="0"
+          class="bento-card md:col-span-2 rounded-3xl p-7 flex flex-col justify-between cursor-pointer group"
+        >
+          <div class="flex items-center justify-between mb-6">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-roseGold/10 border border-roseGold/25 text-roseGold text-lg">
+              ✧
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-pearl/40 group-hover:text-roseGold/80 transition-colors">
+              03 / Ease
+            </span>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-pearl mb-3 group-hover:text-roseGold transition-colors">
+              The Comfort Zone
+            </h3>
+            <p class="text-sm text-pearl/70 font-light leading-relaxed">
+              Talking to you feels easy—no overthinking, no pretending, just pure good vibes and random laughs.
+            </p>
+          </div>
+          <div class="bento-expand-note overflow-hidden max-h-0 opacity-0 transition-all duration-500 text-xs text-amberWarm/85">
+            <div class="pt-4 mt-4 border-t border-white/10">
+              Time somehow forgets to move slowly when you’re around.
+            </div>
+          </div>
+        </article>
+
+        <!-- Candid Photo Tile 2 (col-span-2) -->
+        <div
+          id="bento-photo-2"
+          class="bento-card bento-photo-tile md:col-span-2 rounded-3xl overflow-hidden relative h-[280px] md:h-auto md:min-h-[260px] group"
+        >
+          <img
+            src="./images/kripali3.jpg"
+            alt="Warm candid portrait of Kripali"
+            class="bento-img w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-velvet via-velvet/15 to-transparent opacity-85"></div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-amberWarm/90 block mb-1">Candid Frame II</span>
+            <p class="font-serif italic text-base text-pearl">Golden hour in human form.</p>
+          </div>
+        </div>
+
+        <!-- Card 4: Main Character Energy (col-span-6 wide anchor tile) -->
+        <article
+          tabindex="0"
+          class="bento-card md:col-span-6 rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer group"
+        >
+          <div class="max-w-2xl">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-roseGold/20 to-amberWarm/20 border border-roseGold/30 text-amberWarm">
+                ♛
+              </span>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-roseGold/85">04 / Unstoppable</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-4xl font-semibold text-pearl mb-3 group-hover:text-gradient-rosegold transition-all">
+              Main Character Energy
+            </h3>
+            <p class="text-sm sm:text-base text-pearl/75 font-light leading-relaxed">
+              The way you handle things with grace and still keep that smile intact is honestly inspiring.
+            </p>
+            <div class="bento-expand-note overflow-hidden max-h-0 opacity-0 transition-all duration-500 text-xs sm:text-sm text-amberWarm/85">
+              <div class="pt-4 mt-4 border-t border-white/10">
+                Keep shining loudly, softly, and completely on your own terms.
+              </div>
+            </div>
+          </div>
+          <div class="shrink-0 flex items-center gap-3 self-start md:self-center">
+            <span class="px-4 py-2 rounded-full glass-card text-xs text-roseGold/90 tracking-wider uppercase">
+              Tap to feel the glow ✦
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: "LITTLE THINGS I NOTICE" — KINETIC MARQUEE & FLIP POLAROIDS
+         ========================================================= -->
+    <section id="little-things" class="relative py-20 md:py-28 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 text-center mb-12">
+        <span class="inline-block text-xs uppercase tracking-[0.25em] text-roseGold/85 mb-3">
+          Little Things I Notice
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl mb-3">
+          The Vibe, <span class="italic text-gradient-rosegold">On Repeat</span>
+        </h2>
+        <p class="text-sm sm:text-base text-pearl/60 font-light">
+          Tap any Polaroid below to flip it around for a secret little note.
+        </p>
+      </div>
+
+      <!-- Dual-Direction Infinite Kinetic Marquee -->
+      <div class="marquee-wrapper relative py-6 border-y border-white/10 bg-white/[0.015] backdrop-blur-sm space-y-3 mb-16 select-none">
+        <!-- Row 1: Left -->
+        <div class="overflow-hidden">
+          <div id="marquee-row-1" class="marquee-track-left font-serif italic text-2xl sm:text-4xl md:text-5xl tracking-wide text-pearl/85 whitespace-nowrap"></div>
+        </div>
+        <!-- Row 2: Right -->
+        <div class="overflow-hidden">
+          <div id="marquee-row-2" class="marquee-track-right font-sans font-bold uppercase text-xl sm:text-3xl md:text-4xl tracking-[0.14em] stroke-text whitespace-nowrap"></div>
+        </div>
+      </div>
+
+      <!-- Flip-Card Polaroid Gallery (Rendered from CONFIG.polaroidFlips) -->
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div
+          id="polaroid-gallery"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-9"
+        ></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: INTERACTIVE 3D ENVELOPE & FINAL BIRTHDAY WISH
+         ========================================================= -->
+    <section id="final-wish" class="relative py-24 md:py-36 px-5 sm:px-8 max-w-4xl mx-auto text-center">
+      <div class="mb-12">
+        <span class="inline-block text-xs uppercase tracking-[0.25em] text-amberWarm/90 mb-3">
+          One Last Thing
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl mb-4">
+          A Letter Sealed <span class="italic text-gradient-rosegold">For You</span>
+        </h2>
+        <p class="text-sm sm:text-base text-pearl/65 font-light max-w-md mx-auto">
+          Tap the envelope below to break the seal and read your birthday note.
+        </p>
+      </div>
+
+      <!-- 3D Envelope Component -->
+      <div class="envelope-stage my-8">
+        <div id="envelope-shell" class="envelope-shell">
+          <!-- Sliding Letter Card (Appears cleanly above/out of envelope when opened) -->
+          <div id="letter-drawer" class="letter-card-drawer">
+            <div
+              class="glass-card rounded-2xl p-7 sm:p-10 text-left border border-roseGold/30 shadow-[0_25px_70px_rgba(0,0,0,0.75)] relative overflow-hidden"
+            >
+              <div
+                class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-roseGold/15 blur-2xl pointer-events-none"
+              ></div>
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                <span class="font-serif italic text-roseGold text-lg">Dear <span id="letter-name">Kripali</span>,</span>
+                <span class="text-xs uppercase tracking-[0.2em] text-amberWarm/80">Birthday Note ✨</span>
+              </div>
+              <div
+                id="letter-body"
+                class="font-sans text-sm sm:text-base text-pearl/85 font-light leading-relaxed whitespace-pre-line"
+              ></div>
+              <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between">
+                <span class="font-hand text-2xl text-roseGold">With all the warmth ✨</span>
+                <button
+                  id="close-letter-btn"
+                  type="button"
+                  class="text-xs uppercase tracking-wider text-pearl/50 hover:text-roseGold transition-colors"
+                >
+                  Fold back ↑
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Envelope Box -->
+          <div
+            id="envelope-trigger"
+            role="button"
+            tabindex="0"
+            aria-expanded="false"
+            aria-label="For Kripali — Tap to Open"
+            class="envelope-box group"
+          >
+            <div class="envelope-interior"></div>
+            <div class="envelope-pocket-left"></div>
+            <div class="envelope-pocket-right"></div>
+            <div class="envelope-pocket-bottom flex items-end justify-center pb-5">
+              <span class="text-xs sm:text-sm font-medium tracking-[0.18em] uppercase text-roseGold/90">
+                For <span id="envelope-label-name">Kripali</span> — Tap to Open
+              </span>
+            </div>
+            <div class="envelope-flap"></div>
+
+            <!-- Wax Seal -->
+            <div class="wax-seal">
+              <div
+                class="w-14 h-14 rounded-full bg-gradient-to-br from-roseGold via-roseDeep to-[#8f4960] border border-amberWarm/60 shadow-[0_8px_25px_rgba(234,176,192,0.45)] flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+              >
+                <span class="font-serif italic font-bold text-xl text-velvet">K</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final WhatsApp Treat CTA -->
+      <div class="mt-14 flex flex-col items-center gap-4">
+        <a
+          id="whatsapp-cta"
+          href="https://wa.me/91XXXXXXXXXX?text=Hey!%20I%20just%20saw%20the%20birthday%20website%20you%20made%20for%20me%20%E2%9C%A8%20Now%20where%20is%20my%20treat?"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-rosegold-glow inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-roseGold via-[#f2c2d2] to-amberWarm text-velvet font-semibold text-sm sm:text-base tracking-wide transition-all duration-300 hover:scale-[1.04] active:scale-[0.98]"
+        >
+          <span>Claim Your Birthday Treat 🎂</span>
+        </a>
+        <p class="text-xs text-pearl/45">
+          Made with midnight velvet, warm rose-gold &amp; genuine appreciation.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-white/5 py-8 text-center text-xs text-pearl/40">
+    <p>Dedicated exclusively to <span id="footer-name" class="text-roseGold/80">Kripali</span> ✨</p>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION CONFIGURATION & INTERACTIVE LOGIC
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * CONFIG: Edit all photos, names, WhatsApp number, captions, and letter text
+     * right here without touching any HTML or CSS!
+     * =========================================================================
+     */
+    const CONFIG = {
+      name: 'Kripali',
+      whatsappNumber: '91XXXXXXXXXX', // Replace with full number with country code (no '+' or spaces)
+
+      // 2 Candid Photo Slots inside the Bento Grid
+      bentoPhotos: [
+        {
+          image: './images/kripali1.jpg',
+          label: 'Candid Frame I',
+          caption: 'Effortless grace, zero filters needed.',
+        },
+        {
+          image: './images/kripali3.jpg',
+          label: 'Candid Frame II',
+          caption: 'Golden hour in human form.',
+        },
+      ],
+
+      // Vertical Scroll-Triggered Story Memories
+      scrollMemories: [
+        {
+          image: './images/kripali1.jpg',
+          title: 'The Quiet Radiance',
+          date: 'Chapter 01 • Golden Glow',
+          caption:
+            'Some people walk into a room and instantly make everything feel warmer. You do it without even realizing it — just that soft smile and effortless calm.',
+        },
+        {
+          image: './images/kripali2.jpg',
+          title: 'Rooftop Breeze & Unfiltered Joy',
+          date: 'Chapter 02 • Sunset Vibes',
+          caption:
+            'Even against a quiet evening sky, it’s always your energy that steals the frame. Honest, grounded, and impossible to duplicate.',
+        },
+        {
+          image: './images/kripali3.jpg',
+          title: 'Starlight & Soft Moments',
+          date: 'Chapter 03 • Midnight Velvet',
+          caption:
+            'In the middle of all the noise and rush, talking with you feels like hitting pause on the whole world — just warmth, comfort, and genuine laughs.',
+        },
+        {
+          image: './images/kripali1.jpg',
+          title: 'Your Next Iconic Year',
+          date: 'Chapter 04 • Here & Ahead',
+          caption:
+            'May this new year bring you soft mornings, loud laughter, fearless wins, and every little blessing your heart quietly wishes for.',
+        },
+      ],
+
+      // Flip-Card Polaroid Gallery (Tap/Click to reveal secret handwritten note)
+      polaroidFlips: [
+        {
+          image: './images/kripali1.jpg',
+          frontCaption: 'That signature smile ✨',
+          backSecretNote:
+            'Secret note: You have no idea how effortlessly your smile fixes a dull day. Never lose that sparkle.',
+        },
+        {
+          image: './images/kripali2.jpg',
+          frontCaption: 'Main character energy 🌙',
+          backSecretNote:
+            'Secret note: Stay exactly this real, this kind, and this wonderfully chaotic. The world needs more of your vibe.',
+        },
+        {
+          image: './images/kripali3.jpg',
+          frontCaption: 'Pure golden hour 🕯️',
+          backSecretNote:
+            'Secret note: Whatever this year throws at you, remember you carry enough grace to turn it all into art.',
+        },
+      ],
+
+      // Heartfelt Birthday Letter inside the 3D Envelope
+      letterMessage: `Happy Birthday to someone who makes simply being around feel like a breath of fresh air.
+
+I hope today wraps you in the same warmth, ease, and laughter that you effortlessly give to everyone lucky enough to know you. Don’t ever dim your light or shrink your vibe for anything — you are genuinely one of one.
+
+Here’s to late-night laughs, random adventures, peace of mind, and a year that treats you as kindly as you treat the people around you.
+
+Now go make your birthday wish — and don't forget to claim your treat below! 🎂✨`,
+    };
+
+    // =========================================================================
+    // INITIALIZE APPLICATION ON DOM READY
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyConfigText();
+      renderScrollMemories();
+      renderBentoPhotos();
+      renderMarquee();
+      renderPolaroidGallery();
+      initHeroParticles();
+      initAudioAndCelebration();
+      initBentoInteractions();
+      initEnvelope();
+      initScrollAnimations();
+    });
+
+    // Populate dynamic name & WhatsApp link from CONFIG
+    function applyConfigText() {
+      const headline = document.getElementById('hero-headline');
+      if (headline) headline.textContent = `Happy Birthday, ${CONFIG.name} ✨`;
+
+      const bentoName = document.getElementById('bento-name');
+      if (bentoName) bentoName.textContent = CONFIG.name;
+
+      const letterName = document.getElementById('letter-name');
+      if (letterName) letterName.textContent = CONFIG.name;
+
+      const envLabel = document.getElementById('envelope-label-name');
+      if (envLabel) envLabel.textContent = CONFIG.name;
+
+      const envTrigger = document.getElementById('envelope-trigger');
+      if (envTrigger) envTrigger.setAttribute('aria-label', `For ${CONFIG.name} — Tap to Open`);
+
+      const footerName = document.getElementById('footer-name');
+      if (footerName) footerName.textContent = CONFIG.name;
+
+      const letterBody = document.getElementById('letter-body');
+      if (letterBody) letterBody.textContent = CONFIG.letterMessage;
+
+      const waBtn = document.getElementById('whatsapp-cta');
+      if (waBtn) {
+        const msg = encodeURIComponent(
+          'Hey! I just saw the birthday website you made for me ✨ Now where is my treat?'
+        );
+        waBtn.href = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
+      }
+    }
+
+    // Populate 2 candid photo slots inside Bento Grid from CONFIG.bentoPhotos
+    function renderBentoPhotos() {
+      if (!Array.isArray(CONFIG.bentoPhotos)) return;
+      ['bento-photo-1', 'bento-photo-2'].forEach((id, idx) => {
+        const tile = document.getElementById(id);
+        const item = CONFIG.bentoPhotos[idx];
+        if (!tile || !item) return;
+        const img = tile.querySelector('img');
+        const label = tile.querySelector('span');
+        const caption = tile.querySelector('p');
+        if (img) img.src = item.image;
+        if (label && item.label) label.textContent = item.label;
+        if (caption && item.caption) caption.textContent = item.caption;
+      });
+    }
+
+    // Render Vertical Scroll Memories from CONFIG.scrollMemories
+    function renderScrollMemories() {
+      const container = document.getElementById('scroll-memories-container');
+      if (!container) return;
+
+      container.innerHTML = CONFIG.scrollMemories
+        .map((mem, idx) => {
+          const isEven = idx % 2 === 0;
+          const animStyle = idx % 3; // 0: blur+scale, 1: 3D parallax tilt, 2: polaroid gentle rotate
+
+          return `
+            <article
+              class="memory-item relative pl-12 md:pl-0 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center"
+              data-anim="${animStyle}"
+              data-side="${isEven ? 'left' : 'right'}"
+            >
+              <!-- Timeline Node Dot -->
+              <div
+                class="memory-dot absolute left-[11px] md:left-1/2 top-8 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-3.5 h-3.5 rounded-full bg-velvet border-2 border-roseGold shadow-[0_0_16px_rgba(234,176,192,0.9)] z-20"
+                aria-hidden="true"
+              ></div>
+
+              <!-- Photo Frame -->
+              <div class="${isEven ? 'md:order-1 md:pr-6' : 'md:order-2 md:pl-6'}">
+                <div class="memory-photo-card glass-card p-3 sm:p-4 rounded-3xl shadow-2xl overflow-hidden group">
+                  <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-velvetLight">
+                    <img
+                      src="${mem.image}"
+                      alt="${escapeHtml(mem.title)}"
+                      loading="lazy"
+                      class="memory-img w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-velvet/60 via-transparent to-transparent pointer-events-none"></div>
+                  </div>
+                  <div class="pt-3.5 pb-1 px-1 flex items-center justify-between text-xs text-roseGold/80">
+                    <span class="font-serif italic">${escapeHtml(mem.date)}</span>
+                    <span>✦</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Heartfelt Story Text -->
+              <div class="${isEven ? 'md:order-2 md:pl-6 text-left' : 'md:order-1 md:pr-6 md:text-right text-left'}">
+                <div class="memory-text-box glass-card rounded-3xl p-6 sm:p-8">
+                  <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-amberWarm/85 mb-2">
+                    ${escapeHtml(mem.date)}
+                  </span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-pearl mb-3">
+                    ${escapeHtml(mem.title)}
+                  </h3>
+                  <p class="text-sm sm:text-base text-pearl/75 font-light leading-relaxed">
+                    ${escapeHtml(mem.caption)}
+                  </p>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // Render Dual-Direction Kinetic Marquee
+    function renderMarquee() {
+      const phrase = `${CONFIG.name}'s Era • Pure Chaos & Laughter • Effortlessly Iconic • Good Vibes Only • One of One • `;
+      const repeated = phrase.repeat(4);
+
+      const row1 = document.getElementById('marquee-row-1');
+      const row2 = document.getElementById('marquee-row-2');
+      if (row1) {
+        row1.innerHTML = `<span class="pr-4">${escapeHtml(repeated)}</span><span class="pr-4" aria-hidden="true">${escapeHtml(repeated)}</span>`;
+      }
+      if (row2) {
+        row2.innerHTML = `<span class="pr-4">${escapeHtml(repeated)}</span><span class="pr-4" aria-hidden="true">${escapeHtml(repeated)}</span>`;
+      }
+    }
+
+    // Render Flip-Card Polaroid Gallery from CONFIG.polaroidFlips
+    function renderPolaroidGallery() {
+      const gallery = document.getElementById('polaroid-gallery');
+      if (!gallery) return;
+
+      const tilts = ['-rotate-1', 'rotate-1', '-rotate-2', 'rotate-2'];
+
+      gallery.innerHTML = CONFIG.polaroidFlips
+        .map((card, i) => {
+          const tilt = tilts[i % tilts.length];
+          return `
+            <div
+              class="polaroid-scene h-[420px] sm:h-[440px] ${tilt} hover:rotate-0 transition-transform duration-500"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              aria-label="Flip polaroid: ${escapeHtml(card.frontCaption)}"
+            >
+              <div class="polaroid-inner">
+                <!-- Front of Polaroid -->
+                <div class="polaroid-face bg-[#f7f2f4] text-velvet p-3.5 pb-5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] flex flex-col justify-between">
+                  <div class="relative w-full h-[315px] sm:h-[330px] rounded-xl overflow-hidden bg-velvetLight">
+                    <img
+                      src="${card.image}"
+                      alt="${escapeHtml(card.frontCaption)}"
+                      loading="lazy"
+                      class="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <div class="pt-3 px-1 flex items-center justify-between">
+                    <p class="font-hand text-2xl text-velvet/90 leading-none">
+                      ${escapeHtml(card.frontCaption)}
+                    </p>
+                    <span class="text-[11px] uppercase tracking-wider text-velvet/45 font-semibold">
+                      Tap ↻
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Back of Polaroid (Secret Handwritten Note) -->
+                <div class="polaroid-face polaroid-back glass-card border border-roseGold/35 p-7 flex flex-col justify-between text-center bg-gradient-to-br from-[#1b1626] via-[#120f1a] to-[#0b0a10]">
+                  <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-roseGold/70">
+                    <span>Little Secret</span>
+                    <span>#${String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <div class="my-auto px-2">
+                    <span class="inline-block text-amberWarm text-xl mb-3">✦</span>
+                    <p class="font-hand text-2xl sm:text-[27px] leading-snug text-pearl">
+                      ${escapeHtml(card.backSecretNote)}
+                    </p>
+                  </div>
+                  <div class="text-[11px] uppercase tracking-[0.2em] text-pearl/45">
+                    Tap to flip back ↺
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Attach click & keyboard flip handlers
+      gallery.querySelectorAll('.polaroid-scene').forEach((scene) => {
+        const toggleFlip = () => {
+          const flipped = scene.classList.toggle('is-flipped');
+          scene.setAttribute('aria-pressed', String(flipped));
+        };
+        scene.addEventListener('click', toggleFlip);
+        scene.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // HERO FLOATING PARTICLES (CANVAS)
+    // =========================================================================
+    function initHeroParticles() {
+      const canvas = document.getElementById('hero-particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      const colors = [
+        'rgba(234, 176, 192, ', // rose-gold
+        'rgba(244, 192, 122, ', // warm amber
+        'rgba(255, 245, 248, ', // soft pearl
+      ];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.offsetWidth;
+        height = canvas.offsetHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        const count = window.innerWidth < 640 ? 34 : 62;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.12),
+          alpha: Math.random() * 0.55 + 0.2,
+          twinkleSpeed: Math.random() * 0.02 + 0.008,
+          phase: Math.random() * Math.PI * 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.twinkleSpeed;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `${p.color}${currentAlpha.toFixed(2)})`;
+          ctx.shadowBlur = p.r * 5;
+          ctx.shadowColor = `${p.color}0.7)`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      createParticles();
+      animate();
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+    }
+
+    // =========================================================================
+    // WEB AUDIO SYNTHESIZER (CELEBRATORY CHIME + AMBIENT PAD) & CONFETTI
+    // =========================================================================
+    function initAudioAndCelebration() {
+      let audioCtx = null;
+      let isMuted = true;
+      let ambientTimer = null;
+      let candleBlown = false;
+
+      const musicBtn = document.getElementById('music-toggle-btn');
+      const musicLabel = document.getElementById('music-label');
+      const musicBars = document.getElementById('music-bars');
+      const cakeBtn = document.getElementById('cake-btn');
+      const celebrateBtn = document.getElementById('celebrate-btn');
+      const flame = document.getElementById('candle-flame');
+      const smoke = document.getElementById('candle-smoke');
+      const aura = document.getElementById('candle-aura');
+      const wishStatus = document.getElementById('wish-status');
+
+      function getAudioContext() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playTone(freq, startOffset, duration, volume = 0.08, type = 'sine') {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime + startOffset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      }
+
+      // Celebratory sparkling major-9th arpeggio chime
+      function playCelebrationChime() {
+        const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1567.98]; // C5 E5 G5 B5 D6 G6
+        notes.forEach((n, idx) => {
+          playTone(n, idx * 0.085, 1.35, 0.09, 'triangle');
+        });
+      }
+
+      // Soft dreamy ambient chord loop
+      const ambientChords = [
+        [261.63, 329.63, 392.0, 493.88], // Cmaj7
+        [220.0, 261.63, 329.63, 392.0], // Am7
+        [174.61, 220.0, 261.63, 329.63], // Fmaj7
+        [196.0, 246.94, 293.66, 392.0], // G6
+      ];
+      let chordStep = 0;
+
+      function startAmbientLoop() {
+        if (ambientTimer) return;
+        const playNextChord = () => {
+          if (isMuted) return;
+          const chord = ambientChords[chordStep % ambientChords.length];
+          chord.forEach((freq, idx) => {
+            playTone(freq, idx * 0.14, 3.2, 0.032, 'sine');
+          });
+          chordStep++;
+        };
+        playNextChord();
+        ambientTimer = setInterval(playNextChord, 3400);
+      }
+
+      function stopAmbientLoop() {
+        if (ambientTimer) {
+          clearInterval(ambientTimer);
+          ambientTimer = null;
+        }
+      }
+
+      function setMusicState(play) {
+        isMuted = !play;
+        if (play) {
+          getAudioContext();
+          startAmbientLoop();
+          if (musicLabel) musicLabel.textContent = 'Ambient On';
+          if (musicBars) musicBars.classList.add('animate-pulse');
+        } else {
+          stopAmbientLoop();
+          if (musicLabel) musicLabel.textContent = 'Sound Off';
+          if (musicBars) musicBars.classList.remove('animate-pulse');
+        }
+      }
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', () => {
+          setMusicState(isMuted);
+        });
+      }
+
+      // Confetti Explosion
+      function fireBirthdayConfetti() {
+        if (typeof confetti !== 'function') return;
+        const palette = ['#eab0c0', '#f4c07a', '#ffffff', '#c77d94', '#ffe5ec'];
+
+        confetti({
+          particleCount: 85,
+          spread: 75,
+          origin: { y: 0.62 },
+          colors: palette,
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 45,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0.1, y: 0.68 },
+            colors: palette,
+          });
+          confetti({
+            particleCount: 45,
+            angle: 120,
+            spread: 55,
+            origin: { x: 0.9, y: 0.68 },
+            colors: palette,
+          });
+        }, 220);
+      }
+
+      // Candle blow + chime + scroll into story
+      function triggerWishAndCelebrate() {
+        if (!candleBlown) {
+          candleBlown = true;
+          flame?.classList.add('blown-out');
+          smoke?.classList.add('active');
+          if (aura) aura.style.opacity = '0';
+          if (wishStatus) {
+            wishStatus.textContent = 'Wish sent to the stars ✨ Happy Birthday!';
+            wishStatus.classList.remove('text-roseGold/70');
+            wishStatus.classList.add('text-amberWarm');
+          }
+        }
+
+        // Play celebratory chime & gently enable ambient music
+        playCelebrationChime();
+        if (isMuted) setMusicState(true);
+
+        fireBirthdayConfetti();
+
+        // Smooth scroll to story section after letting the confetti pop
+        setTimeout(() => {
+          const story = document.getElementById('story');
+          if (story) {
+            story.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 950);
+      }
+
+      cakeBtn?.addEventListener('click', triggerWishAndCelebrate);
+      celebrateBtn?.addEventListener('click', triggerWishAndCelebrate);
+    }
+
+    // =========================================================================
+    // BENTO GRID SPOTLIGHT BORDER & INTERACTIVE TILT/EXPAND
+    // =========================================================================
+    function initBentoInteractions() {
+      const cards = document.querySelectorAll('.bento-card');
+
+      cards.forEach((card) => {
+        const updatePointer = (clientX, clientY) => {
+          const rect = card.getBoundingClientRect();
+          const x = clientX - rect.left;
+          const y = clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+
+          // Subtle 3D tilt on non-photo cards or gentle lift on all
+          const rotateY = ((x / rect.width) - 0.5) * 5;
+          const rotateX = ((y / rect.height) - 0.5) * -5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+        };
+
+        card.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+        card.addEventListener('touchmove', (e) => {
+          if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+
+        // Tap/Click expand effect for the 4 written cards
+        if (!card.classList.contains('bento-photo-tile')) {
+          const expandNote = card.querySelector('.bento-expand-note');
+          const toggleExpand = () => {
+            const expanded = card.classList.toggle('is-expanded');
+            if (expandNote) {
+              expandNote.style.maxHeight = expanded ? '120px' : '0px';
+              expandNote.style.opacity = expanded ? '1' : '0';
+            }
+          };
+          card.addEventListener('click', toggleExpand);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleExpand();
+            }
+          });
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3D INTERACTIVE ENVELOPE
+    // =========================================================================
+    function initEnvelope() {
+      const shell = document.getElementById('envelope-shell');
+      const trigger = document.getElementById('envelope-trigger');
+      const closeBtn = document.getElementById('close-letter-btn');
+      if (!shell || !trigger) return;
+
+      const setOpen = (open) => {
+        shell.classList.toggle('is-open', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open && typeof confetti === 'function') {
+          confetti({
+            particleCount: 40,
+            spread: 60,
+            origin: { y: 0.72 },
+            colors: ['#eab0c0', '#f4c07a', '#fff5f8'],
+          });
+        }
+      };
+
+      trigger.addEventListener('click', () => {
+        const isOpen = shell.classList.contains('is-open');
+        setOpen(!isOpen);
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          const isOpen = shell.classList.contains('is-open');
+          setOpen(!isOpen);
+        }
+      });
+
+      closeBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(false);
+      });
+    }
+
+    // =========================================================================
+    // GSAP & SCROLLTRIGGER ANIMATIONS
+    // =========================================================================
+    function initScrollAnimations() {
+      // Top scroll progress bar
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+        if (progressBar) progressBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }, { passive: true });
+
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero Entrance
+      gsap.from('.hero-stagger', {
+        y: 28,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.14,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
+
+      // Vertical Timeline Line Progress
+      const timelineLine = document.getElementById('timeline-progress-line');
+      const storyContainer = document.getElementById('scroll-memories-container');
+      if (timelineLine && storyContainer) {
+        gsap.to(timelineLine, {
+          height: '100%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: storyContainer,
+            start: 'top 65%',
+            end: 'bottom 75%',
+            scrub: 0.6,
+          },
+        });
+      }
+
+      // Varied Scroll-Triggered Photo Reveal Animations
+      document.querySelectorAll('.memory-item').forEach((item, index) => {
+        const photoCard = item.querySelector('.memory-photo-card');
+        const img = item.querySelector('.memory-img');
+        const textBox = item.querySelector('.memory-text-box');
+        const dot = item.querySelector('.memory-dot');
+        const animVariant = Number(item.dataset.anim || 0);
+        const side = item.dataset.side;
+
+        // Dot glow pop
+        if (dot) {
+          gsap.from(dot, {
+            scale: 0,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'back.out(2)',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 78%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+        }
+
+        // Text card reveal
+        if (textBox) {
+          gsap.from(textBox, {
+            y: 36,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          });
+        }
+
+        // Photo Reveal Variations
+        if (photoCard) {
+          if (animVariant === 0) {
+            // Variant A: Smooth scale-up from 0.85 to 1 with blur-to-clear transition
+            gsap.fromTo(
+              photoCard,
+              { scale: 0.85, opacity: 0, filter: 'blur(14px)' },
+              {
+                scale: 1,
+                opacity: 1,
+                filter: 'blur(0px)',
+                duration: 1.15,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: item,
+                  start: 'top 82%',
+                  end: 'top 42%',
+                  scrub: 0.7,
+                },
+              }
+            );
+          } else if (animVariant === 1) {
+            // Variant B: Subtle 3D parallax depth on scroll
+            gsap.fromTo(
+              photoCard,
+              {
+                scale: 0.88,
+                opacity: 0,
+                rotationX: 12,
+                rotationY: side === 'left' ? -10 : 10,
+                transformPerspective: 1000,
+              },
+              {
+                scale: 1,
+                opacity: 1,
+                rotationX: 0,
+                rotationY: 0,
+                duration: 1.1,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: item,
+                  start: 'top 84%',
+                  end: 'top 40%',
+                  scrub: 0.8,
+                },
+              }
+            );
+          } else {
+            // Variant C: Polaroid-style frame rotating gently into place
+            const startRot = side === 'left' ? -8 : 8;
+            const endRot = side === 'left' ? -1.5 : 1.5;
+            gsap.fromTo(
+              photoCard,
+              { scale: 0.86, opacity: 0, rotation: startRot, y: 40 },
+              {
+                scale: 1,
+                opacity: 1,
+                rotation: endRot,
+                y: 0,
+                duration: 1.1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: item,
+                  start: 'top 82%',
+                  toggleActions: 'play none none reverse',
+                },
+              }
+            );
+          }
+        }
+
+        // Subtle inner image parallax scrub across every memory photo
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.12, yPercent: -4 },
+            {
+              scale: 1,
+              yPercent: 4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
+            }
+          );
+        }
+      });
+
+      // Bento Grid Stagger Reveal + Candid Photo Gentle Zoom on Scroll
+      gsap.from('#bento-grid .bento-card', {
+        y: 35,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#bento-grid',
+          start: 'top 80%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      document.querySelectorAll('.bento-img').forEach((img) => {
+        gsap.fromTo(
+          img,
+          { scale: 1 },
+          {
+            scale: 1.09,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      });
+
+      // Polaroid Gallery Reveal
+      gsap.from('#polaroid-gallery .polaroid-scene', {
+        y: 45,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '#polaroid-gallery',
+          start: 'top 82%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+
+      // Refresh ScrollTrigger once all images finish loading
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+    }
+
+    // Helper: Escape HTML for safe insertion
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
